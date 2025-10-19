@@ -10,6 +10,23 @@ namespace adas
     }
     void ExecutorImpl::Execute(const std::string& commands) noexcept
     {
+        if(commands=="M")
+        {
+            if(pose.heading=='E')
+            {
+                pose.x++;
+            }
+            else if (pose.heading == 'W') {
+                pose.x--;
+            }
+            else if (pose.heading == 'N') {
+               pose.y++;
+            }
+            else {
+                pose.y--;
+            }
+        }
+
     }
     Pose ExecutorImpl::Query() const noexcept
     {
