@@ -17,6 +17,15 @@ std::unique_ptr<Executor> executor(Executor::NewExecutor());
  const Pose target({0, 0, 'N'});
      ASSERT_EQ(target, executor->Query());
 }
+TEST(ExecutorTest, should_return_init_pose_when_without_command)
+{
+// given
+ std::unique_ptr<Executor> executor(Executor::NewExecutor({0, 0, 'E'}));
+// when		测试遵循了 Arrange-Act-Assert (AAA) 模式，这是提高可读性和维护性的好习惯
+// then
+const Pose target({0, 0, 'E'});
+ASSERT_EQ(target, executor->Query());
+}
 
 }  // namespace adas
 
