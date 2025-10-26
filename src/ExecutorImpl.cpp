@@ -14,27 +14,7 @@ namespace adas
         {
              if (cmd == 'M')
             {
-                 if (pose.heading == 'E')
-                {
-                     ++pose.x;
-                    
-                }
-                else if (pose.heading == 'W')
-                {
-                     --pose.x;
-                    
-                }
-                else if (pose.heading == 'N')
-                {
-                     ++pose.y;
-                   
-                }
-                else if (pose.heading == 'S')
-                {
-                     --pose.y;
-                
-                }
-            
+                Move();
             }
             else if (cmd == 'L')
             {
@@ -88,6 +68,25 @@ namespace adas
                 Pose ExecutorImpl::Query() const noexcept
                 {
                     return pose;
+                }
+                void ExecutorImpl::Move() noexcept
+                {
+                   if (pose.heading == 'E')
+                    {
+                       ++pose.x;
+                    }
+                    else if (pose.heading == 'W')
+                    {
+                        --pose.x;
+                    }
+                    else if (pose.heading == 'N')
+                    {
+                        ++pose.y;
+                    }
+                    else if (pose.heading == 'S')
+                    {
+                        --pose.y;
+                    }
                 }
             }
             // namespace adas
