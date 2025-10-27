@@ -13,8 +13,6 @@ public:
 public:
      void Execute(const std::string& command) noexcept override;
      Pose Query(void) const noexcept override;
-
-private:
      Pose pose;
      void Move(void) noexcept;
      void TurnLeft(void) noexcept;
@@ -22,60 +20,6 @@ private:
      void Fast(void) noexcept;
      bool IsFast(void) const noexcept;
      bool fast{false};
-
- private:
-class ICommand
-{
-public :
-virtual ~ICommand() = default;
-virtual void DoOperate(ExecutorImpl & executor) const noexcept = 0;
-};
- private:
-class MoveCommand final:public ICommand
- {
- public :
- void DoOperate(ExecutorImpl & executor) const noexcept override
-{
-if (executor.IsFast()) 
-{
-     executor.Move();
-}
-
- executor.Move();
-}
-};
-class TurnLeftCommand final:public ICommand
-{
-public:
-    void DoOperate(ExecutorImpl& executor) const noexcept override
-    {
-        if (executor.IsFast()) 
-        {
-            executor.Move();
-        }
-        executor.TurnLeft();
-    }
-};
-class TurnRightCommand final:public ICommand
-{
-public:
-    void DoOperate(ExecutorImpl& executor) const noexcept override
-    {
-        if (executor.IsFast()) 
-        {
-            executor.Move();
-        }
-        executor.TurnRight();
-    }
-};
-class FastCommand final : public ICommand
-{    
-public:
-    void DoOperate(ExecutorImpl& executor) const noexcept override
-    {
-        executor.Fast();
-    }
-};
 };
 }
  // namespace adas
