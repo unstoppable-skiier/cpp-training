@@ -1,5 +1,6 @@
 #pragma once
 #include "Executor.hpp"
+#include "PoseHandler.hpp"
 namespace adas
 {
 class ExecutorImpl final : public Executor
@@ -20,6 +21,8 @@ public:
      void Fast(void) noexcept;
      bool IsFast(void) const noexcept;
      bool fast{false};
+private:
+    PoseHandler poseHandler;
 };
 }
  // namespace adas

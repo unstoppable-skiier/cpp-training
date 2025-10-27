@@ -6,7 +6,7 @@ namespace adas
     {
          return new (std::nothrow) ExecutorImpl(pose);
     }
-    ExecutorImpl::ExecutorImpl(const Pose& pose) noexcept:pose(pose)
+    ExecutorImpl::ExecutorImpl(const Pose& pose) noexcept:poseHandler(pose)
     {
     }
     void ExecutorImpl::Execute(const std::string& commands) noexcept
@@ -30,72 +30,13 @@ namespace adas
 
             if(cmder)
             {
-                cmder->DoOperate(*this);
+                cmder->DoOperate(poseHandler);
             }
         }
     }
-
-                Pose ExecutorImpl::Query() const noexcept
-                {
-                    return pose;
-                }
-                void ExecutorImpl::Move() noexcept
-                {
-                   if (pose.heading == 'E')
-                    {
-                       ++pose.x;
-                    }
-                    else if (pose.heading == 'W')
-                    {
-                        --pose.x;
-                    }
-                    else if (pose.heading == 'N')
-                    {
-                        ++pose.y;
-                    }
-                    else if (pose.heading == 'S')
-                    {
-                        --pose.y;
-                    }
-                }
-                void ExecutorImpl::TurnLeft() noexcept
-                {
-                    if (pose.heading == 'E') 
-                    {
-                        pose.heading = 'N';
-                    } else if (pose.heading == 'N') 
-                    {
-                        pose.heading = 'W';
-                    } else if (pose.heading == 'W') 
-                    {
-                        pose.heading = 'S';
-                    } else if (pose.heading == 'S') 
-                    {
-                        pose.heading = 'E';
-                    }
-                }
-                void ExecutorImpl::TurnRight() noexcept
-                {
-                    if (pose.heading == 'E') {
-                        pose.heading = 'S';
-
-                    } else if (pose.heading == 'S') {
-                        pose.heading = 'W';
-
-                    } else if (pose.heading == 'W') {
-                        pose.heading = 'N';
-
-                    } else if (pose.heading == 'N') {
-                        pose.heading = 'E';
-                    }
-                }
-                void ExecutorImpl::Fast() noexcept
-                {
-                    fast = !fast;
-                }
-                bool ExecutorImpl::IsFast() const noexcept
-                {
-                    return fast;
-                }
+    Pose ExecutorImpl::Query(void) const noexcept
+    {
+        return poseHandler.Query();
+    }
 }
             // namespace adas
